@@ -65,6 +65,8 @@ class JellyGuardPrivacyTest(unittest.TestCase):
         ko = (POLICY / 'index.html').read_text(encoding='utf-8')
         self.assertNotIn('앱 추적 권한을 요청하지 않으므로', ko)
         self.assertIn('허용하지 않아도 광고를 똑같이 볼 수 있고 하트 보상도 같습니다', ko)
+        self.assertIn('광고 ID 제한 상태와 그 변경', ko)
+        self.assertIn('광고 ID 값은 보내지 않습니다', ko)
 
     def test_local_links_resolve(self):
         for code, d, path, text, page in self.pages():
