@@ -55,6 +55,17 @@ class JellyGuardPrivacyTest(unittest.TestCase):
         self.assertNotIn('광고, 이용 분석, 사용자 추적 서비스를 사용하지 않습니다', ko)
         self.assertNotIn('외부로 전송하지 않습니다', ko)
 
+    def test_describes_ios_tracking_request_not_absence(self):
+        tracking = {'ko': '&gt; 추적', 'en': '&gt; Tracking', 'ja': '&gt;「トラッキング',
+                    'zh-Hans': '&gt;“跟踪', 'zh-Hant': '&gt;「追蹤', 'es': '&gt; Rastreo',
+                    'pt-BR': '&gt; Rastreamento'}
+        for code, d, path, text, page in self.pages():
+            with self.subTest(code):
+                self.assertIn(tracking[code], text)
+        ko = (POLICY / 'index.html').read_text(encoding='utf-8')
+        self.assertNotIn('앱 추적 권한을 요청하지 않으므로', ko)
+        self.assertIn('허용하지 않아도 광고를 똑같이 볼 수 있고 하트 보상도 같습니다', ko)
+
     def test_local_links_resolve(self):
         for code, d, path, text, page in self.pages():
             for href in page.links:
