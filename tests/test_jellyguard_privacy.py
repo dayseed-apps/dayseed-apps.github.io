@@ -45,7 +45,7 @@ class JellyGuardPrivacyTest(unittest.TestCase):
     def test_discloses_admob_and_firebase_with_effective_date(self):
         for code, d, path, text, page in self.pages():
             with self.subTest(code):
-                for word in ('AdMob', 'Firebase', 'Google LLC', 'IDFA', '2026-12-18',
+                for word in ('AdMob', 'Firebase', 'Google LLC', 'IDFA', '2026-12-19',
                              'dayseed.help@gmail.com'):
                     self.assertIn(word, text)
                 self.assertNotIn('<script', text)
@@ -67,6 +67,9 @@ class JellyGuardPrivacyTest(unittest.TestCase):
         self.assertIn('허용하지 않아도 광고를 똑같이 볼 수 있고 하트 보상도 같습니다', ko)
         self.assertIn('광고 ID 제한 상태와 그 변경', ko)
         self.assertIn('광고 ID 값은 보내지 않습니다', ko)
+        self.assertIn('Google 동의 모드', ko)
+        self.assertIn('광고용 저장·광고 개인화 항목은 항상 꺼 둡니다', ko)
+        self.assertNotIn('2026-12-18', ko)
 
     def test_local_links_resolve(self):
         for code, d, path, text, page in self.pages():
