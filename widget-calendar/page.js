@@ -11,6 +11,7 @@
         ko: '홈 화면에서 한 달의 흐름과 오늘의 일정을 한눈에. Widget Cal의 캘린더 위젯, 일정 관리, 음력과 D-Day를 만나보세요.',
         en: 'Your month and today’s plans, at a glance. Discover Widget Cal’s Home screen calendar widgets, device calendar events, lunar dates and D-Day.'
     };
+    const storeLinks = [...document.querySelectorAll('[data-href-en]')].map(link => ({ link, ko: link.href, en: link.dataset.hrefEn }));
     function setLanguage(language) {
         const lang = language === 'en' ? 'en' : 'ko';
         document.documentElement.lang = lang;
@@ -23,6 +24,7 @@
             img.src = `assets/${lang}-${img.dataset.image}.webp`;
             img.alt = imageDescriptions[img.dataset.image][lang === 'ko' ? 0 : 1];
         });
+        storeLinks.forEach(store => { store.link.href = store[lang]; });
         document.querySelectorAll('[data-local-link]').forEach(link => { link.href = `${link.dataset.localLink}/${lang === 'ko' ? 'ko/' : ''}`; });
     }
     document.querySelectorAll('[data-lang]').forEach(button => {

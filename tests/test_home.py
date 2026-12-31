@@ -9,7 +9,7 @@ PLAY = 'https://play.google.com/store/apps/details?id=com.dayseed.'
 STORES = {
     'ddoddo': {'https://apps.apple.com/kr/app/id6792637949', PLAY + 'ddoddo'},
     'martlog': {'https://apps.apple.com/kr/app/id6778012377', PLAY + 'martlog'},
-    'widgetcal': {'https://apps.apple.com/app/id1078875308', PLAY + 'widgetcalendar'},
+    'widgetcal': {'https://apps.apple.com/kr/app/id1078875308', PLAY + 'widgetcalendar'},
     'jellyguard': {'https://apps.apple.com/kr/app/id6847208105', PLAY + 'jellyguard'},
 }
 
@@ -70,6 +70,13 @@ class WidgetCalendarStoresTest(unittest.TestCase):
         self.assertIn(PLAY + 'widgetcalendar', html)
         for old in ('출시 예정', '곧 만나요', 'oming soon'):
             self.assertNotIn(old, html)
+
+    def test_korean_opens_the_korean_app_store(self):
+        for page, count in (('index.html', 1), ('widget-calendar/index.html', 2)):
+            html = (ROOT / page).read_text(encoding='utf-8')
+            self.assertEqual(html.count('href="https://apps.apple.com/kr/app/id1078875308" '
+                                        'data-href-en="https://apps.apple.com/app/id1078875308"'), count)
+            self.assertEqual(html.count('id1078875308'), count * 2)
 
 
 if __name__ == '__main__':
