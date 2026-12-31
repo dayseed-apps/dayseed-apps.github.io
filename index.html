@@ -1,364 +1,146 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dayseed</title>
-    <meta name="description" content="Dayseed는 매일의 작은 습관을 돕는 모바일 앱을 만드는 팀입니다. Dayseed builds mobile apps that help you build small daily habits.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            background-color: #fff;
-            min-height: 100vh;
-        }
-
-        .language-selector {
-            text-align: right;
-            margin-bottom: 20px;
-            font-size: 14px;
-            color: #888;
-        }
-
-        .language-selector button {
-            background: none;
-            border: none;
-            font: inherit;
-            color: #888;
-            cursor: pointer;
-            padding: 0 4px;
-        }
-
-        .language-selector button.active {
-            color: #007aff;
-            font-weight: 600;
-        }
-
-        .language-selector button:hover {
-            text-decoration: underline;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding-bottom: 28px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .brand {
-            font-size: 40px;
-            font-weight: 700;
-            color: #1a1a1a;
-            letter-spacing: -0.5px;
-            margin-bottom: 10px;
-        }
-
-        .tagline {
-            font-size: 17px;
-            color: #666;
-        }
-
-        h2 {
-            font-size: 20px;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-top: 36px;
-            margin-bottom: 16px;
-        }
-
-        p {
-            margin-bottom: 16px;
-            color: #444;
-        }
-
-        a {
-            color: #007aff;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .intro {
-            color: #444;
-        }
-
-        .app-grid {
-            margin-top: 16px;
-        }
-
-        .app-card {
-            background-color: #f5f5f7;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 16px;
-        }
-
-        .app-card .app-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 4px;
-        }
-
-        .app-card .app-kind {
-            font-size: 14px;
-            color: #007aff;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .app-card .app-desc {
-            color: #444;
-            margin-bottom: 16px;
-        }
-
-        .app-links {
-            font-size: 14px;
-        }
-
-        .app-links a {
-            margin-right: 16px;
-            white-space: nowrap;
-        }
-
-        .contact-section {
-            background-color: #f5f5f7;
-            padding: 24px;
-            border-radius: 12px;
-            margin-top: 16px;
-        }
-
-        .contact-section .label {
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 4px;
-        }
-
-        .contact-section .value {
-            margin-bottom: 0;
-        }
-
-        footer {
-            margin-top: 48px;
-            padding-top: 24px;
-            border-top: 1px solid #eee;
-            text-align: center;
-            color: #888;
-            font-size: 14px;
-        }
-
-        .footer-links {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: #666;
-            margin: 0 8px;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 24px 16px;
-            }
-
-            .brand {
-                font-size: 32px;
-            }
-
-            .tagline {
-                font-size: 15px;
-            }
-
-            h2 {
-                font-size: 18px;
-            }
-
-            .app-card,
-            .contact-section {
-                padding: 16px;
-            }
-
-            .app-links a {
-                display: block;
-                margin: 0 0 8px 0;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayseed — 매일 쓰는 일을, 조금 더 편하게</title>
+<meta name="description" content="Dayseed는 복잡하지 않고, 매일 쓰기 좋은 모바일 앱을 만듭니다. 또또, 마트로그, 위젯 캘린더, 젤리 가드를 만나보세요." data-content-en="Dayseed makes simple mobile apps that are easy to use every day. Meet ddoddo, MartLog, Widget Cal and Jelly Guard.">
+<link rel="canonical" href="https://dayseed.net/">
+<link rel="stylesheet" href="/assets/home/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="language-selector">
-            <button type="button" data-lang="ko" class="active">한국어</button>
-            |
-            <button type="button" data-lang="en">English</button>
-        </div>
-
-        <header>
-            <div class="brand">Dayseed</div>
-            <p class="tagline">
-                <span data-ko>매일을 조금 더 편리하게</span>
-                <span data-en hidden>Little apps for everyday life</span>
-            </p>
-        </header>
-
-        <main>
-            <section>
-                <h2>
-                    <span data-ko>소개</span>
-                    <span data-en hidden>About</span>
-                </h2>
-                <p class="intro">
-                    <span data-ko>Dayseed는 일상을 조금 더 편리하게 만드는 모바일 앱을 만드는 팀입니다. 복잡하지 않고, 매일 쓰기 좋은 도구를 지향합니다.</span>
-                    <span data-en hidden>Dayseed is a team that builds mobile apps to make everyday life a little more convenient. We aim for simple tools that are easy to use every day.</span>
-                </p>
-            </section>
-
-            <section>
-                <h2>
-                    <span data-ko>앱</span>
-                    <span data-en hidden>Our Apps</span>
-                </h2>
-                <div class="app-grid">
-                    <div class="app-card">
-                        <div class="app-title">또또 <span style="font-weight:400;color:#888;">ddoddo</span></div>
-                        <div class="app-kind">
-                            <span data-ko>가족 성장 기록</span>
-                            <span data-en hidden>Family Growth Journal</span>
-                        </div>
-                        <p class="app-desc">
-                            <span data-ko>0–3세 아이의 성장과 일상을 기록하고 온 가족이 함께 공유하는 육아 기록 앱입니다. 수유·수면·성장 기록부터 예방접종 일정까지, 누가 기록했는지도 한눈에 보여요.</span>
-                            <span data-en hidden>A parenting journal to record your child's growth and daily moments, shared with the whole family. From feeding, sleep, and growth to vaccination schedules—and it shows who logged each entry.</span>
-                        </p>
-                        <div class="app-links">
-                            <a href="/ddoddo/support/">
-                                <span data-ko>고객지원</span><span data-en hidden>Support</span>
-                            </a>
-                            <a href="/ddoddo/privacy-policy/">
-                                <span data-ko>개인정보처리방침</span><span data-en hidden>Privacy Policy</span>
-                            </a>
-                            <a href="/ddoddo/terms/">
-                                <span data-ko>이용약관</span><span data-en hidden>Terms</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="app-card">
-                        <div class="app-title">마트로그 <span style="font-weight:400;color:#888;">martlog</span></div>
-                        <div class="app-kind">
-                            <span data-ko>영수증 가계부</span>
-                            <span data-en hidden>Receipt-based Ledger</span>
-                        </div>
-                        <p class="app-desc">
-                            <span data-ko>영수증을 찍으면 AI가 품목과 가격을 정리해 주는 마트 가계부입니다. 장바구니에 과거 가격이 자동으로 붙어 알뜰하게 장볼 수 있어요.</span>
-                            <span data-en hidden>A grocery ledger that turns your receipts into organized records with AI. Past prices auto-fill your shopping list so you can shop smarter.</span>
-                        </p>
-                        <div class="app-links">
-                            <a href="/martlog/support/">
-                                <span data-ko>고객지원</span><span data-en hidden>Support</span>
-                            </a>
-                            <a href="/martlog/privacy-policy/">
-                                <span data-ko>개인정보처리방침</span><span data-en hidden>Privacy Policy</span>
-                            </a>
-                            <a href="/martlog/terms/">
-                                <span data-ko>이용약관</span><span data-en hidden>Terms</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="app-card">
-                        <div class="app-title"><a href="/widget-calendar/?lang=ko" data-widget-intro>Widget Cal</a></div>
-                        <div class="app-kind">
-                            <span data-ko>캘린더 위젯</span>
-                            <span data-en hidden>Calendar Widget</span>
-                        </div>
-                        <p class="app-desc">
-                            <span data-ko>한 달의 흐름부터 오늘의 약속까지, 홈 화면에서 한눈에 확인해요. 크기와 표시 방식을 고르는 캘린더 위젯으로 쓰던 기기 캘린더를 더 편하게 만나보세요.</span>
-                            <span data-en hidden>Your month, your week and what comes next, at a glance. Choose a calendar widget size and event style, and keep your device calendars close on your Home screen.</span>
-                        </p>
-                        <div class="app-links">
-                            <a href="/widget-calendar/?lang=ko" data-widget-intro>
-                                <span data-ko>앱 소개</span><span data-en hidden>Explore Widget Cal</span>
-                            </a>
-                            <a href="https://apps.apple.com/app/id1078875308" target="_blank" rel="noopener noreferrer">App Store</a>
-                            <a href="/widget-calendar/support/">
-                                <span data-ko>고객지원</span><span data-en hidden>Support</span>
-                            </a>
-                            <a href="/widget-calendar/privacy-policy/">
-                                <span data-ko>개인정보처리방침</span><span data-en hidden>Privacy Policy</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <h2>
-                    <span data-ko>연락처</span>
-                    <span data-en hidden>Contact</span>
-                </h2>
-                <div class="contact-section">
-                    <p class="label">
-                        <span data-ko>이메일</span>
-                        <span data-en hidden>Email</span>
-                    </p>
-                    <p class="value"><a href="mailto:dayseed.help@gmail.com">dayseed.help@gmail.com</a></p>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; 2026 Dayseed. All rights reserved.</p>
-        </footer>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M16.5 1.5c0 1.2-.5 2.4-1.3 3.2-.9.9-2.3 1.6-3.5 1.5-.1-1.2.5-2.4 1.3-3.2.9-.9 2.4-1.6 3.5-1.5Zm3.9 16.1c-.6 1.3-.9 1.9-1.6 3.1-1 1.6-2.5 3.7-4.3 3.7-1.6 0-2-1-4.1-1-2.1 0-2.6 1-4.2 1-1.8 0-3.2-1.9-4.2-3.6C-.9 18-1.1 12.6 1.1 9.7c1-1.4 2.5-2.2 4-2.2 1.7 0 2.7 1 4.1 1 1.3 0 2.1-1 4.1-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.1 8Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M3.6 2.2c-.4.3-.6.8-.6 1.5v16.6c0 .7.2 1.2.6 1.5l.1.1L13 12.6v-.2L3.7 2.1l-.1.1Zm12.5 13.5-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1ZM4.8 22.3l9.8-5.6-2.9-2.9-6.9 8.5Zm9.8-15L4.8 1.7l6.9 8.5 2.9-2.9Z"/></symbol>
+</svg>
+<a class="skip" href="#main"><span data-ko>본문으로 건너뛰기</span><span data-en lang="en" hidden>Skip to content</span></a>
+<header class="top wrap" id="top">
+  <a class="logo" href="#top">Dayseed</a>
+  <nav aria-label="주요 메뉴" data-label-en="Main menu"><a href="#apps"><span data-ko>앱</span><span data-en lang="en" hidden>Apps</span></a><a href="#about"><span data-ko>소개</span><span data-en lang="en" hidden>About</span></a><a href="#help"><span data-ko>도움말</span><span data-en lang="en" hidden>Help</span></a></nav>
+  <div class="lang" role="group" aria-label="언어" data-label-en="Language"><button type="button" data-lang="ko" lang="ko" aria-pressed="true">한국어</button><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero wrap">
+    <div>
+      <h1><span data-ko>매일 쓰는 일을,<br>조금 더 편하게.</span><span data-en lang="en" hidden>Everyday things,<br>made a little easier.</span></h1>
+      <p class="lead"><span data-ko>Dayseed는 복잡하지 않고,<br>매일 쓰기 좋은 모바일 앱을 만듭니다.</span><span data-en lang="en" hidden>Dayseed makes simple mobile apps that are easy to use every day.</span></p>
+      <a class="btn dark big" href="#apps"><span data-ko>앱 둘러보기</span><span data-en lang="en" hidden>See the apps</span></a>
     </div>
-
-    <script>
-        (function () {
-            var buttons = document.querySelectorAll('.language-selector button');
-
-            function setLang(lang) {
-                document.documentElement.lang = lang;
-                document.querySelectorAll('[data-widget-intro]').forEach(function (link) {
-                    link.href = '/widget-calendar/?lang=' + lang;
-                });
-                document.querySelectorAll('[data-ko]').forEach(function (el) {
-                    el.hidden = lang !== 'ko';
-                });
-                document.querySelectorAll('[data-en]').forEach(function (el) {
-                    el.hidden = lang !== 'en';
-                });
-                buttons.forEach(function (btn) {
-                    btn.classList.toggle('active', btn.dataset.lang === lang);
-                });
-            }
-
-            buttons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    setLang(btn.dataset.lang);
-                });
-            });
-
-            // Default to English for non-Korean browsers; Korean otherwise.
-            var prefersEnglish = (navigator.language || '').toLowerCase().indexOf('ko') !== 0;
-            if (prefersEnglish) {
-                setLang('en');
-            }
-        })();
-    </script>
+    <ul class="shelf">
+      <li class="ddoddo"><a href="#ddoddo"><img src="/assets/home/ddoddo-icon.webp" width="312" height="312" alt=""><span data-ko>또또</span><span data-en lang="en" hidden>ddoddo</span></a></li>
+      <li class="martlog"><a href="#martlog"><img src="/assets/home/martlog-icon.webp" width="312" height="312" alt=""><span data-ko>마트로그</span><span data-en lang="en" hidden>MartLog</span></a></li>
+      <li class="widgetcal"><a href="#widgetcal"><img src="/assets/home/widgetcal-icon.webp" width="312" height="312" alt=""><span data-ko>위젯 캘린더</span><span data-en lang="en" hidden>Widget Cal</span></a></li>
+      <li class="jellyguard"><a href="#jellyguard"><img src="/assets/home/jellyguard-icon.webp" width="312" height="312" alt=""><span data-ko>젤리 가드</span><span data-en lang="en" hidden>Jelly Guard</span></a></li>
+    </ul>
+  </section>
+  <section class="wrap" id="apps">
+    <h2><span data-ko>필요할 때 바로 꺼내 보는 앱</span><span data-en lang="en" hidden>Apps that are there when you need them</span></h2>
+    <div class="cards">
+      <article class="card ddoddo" id="ddoddo">
+        <div class="card-copy">
+          <div class="card-head"><img src="/assets/home/ddoddo-icon.webp" width="312" height="312" alt=""><div><h3><span data-ko>또또</span><span data-en lang="en" hidden>ddoddo</span></h3><p class="kind"><span data-ko>가족 육아 기록</span><span data-en lang="en" hidden>Family baby log</span></p></div></div>
+          <p class="desc"><span data-ko>수유·수면·기저귀를 남기고, 가족과 함께 아이의 하루를 확인해요.</span><span data-en lang="en" hidden>Log feeds, sleep and diapers, and follow your child’s day together as a family.</span></p>
+          <div class="stores">
+            <a class="btn dark" href="https://apps.apple.com/kr/app/id6792637949" data-href-en="https://apps.apple.com/app/id6792637949" aria-label="App Store에서 또또 보기" data-label-en="ddoddo on the App Store"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</a>
+            <a class="btn dark" href="https://play.google.com/store/apps/details?id=com.dayseed.ddoddo" aria-label="Google Play에서 또또 보기" data-label-en="ddoddo on Google Play"><svg aria-hidden="true"><use href="#play"/></svg>Google Play</a>
+          </div>
+          <a class="more" href="/ddoddo/" aria-label="또또 앱 소개" data-label-en="About the app: ddoddo"><span data-ko>앱 소개</span><span data-en lang="en" hidden>About the app</span><span aria-hidden="true"> →</span></a>
+        </div>
+        <div class="shot"><img src="/assets/home/ddoddo-screen.webp" width="792" height="1721" loading="lazy" alt="또또 기록 화면. 오늘의 활동 횟수와 수유·수면 타임라인이 보입니다." data-alt-en="ddoddo log screen in Korean, showing today’s activity counts and a feeding and sleep timeline."></div>
+      </article>
+      <article class="card martlog" id="martlog">
+        <div class="card-copy">
+          <div class="card-head"><img src="/assets/home/martlog-icon.webp" width="312" height="312" alt=""><div><h3><span data-ko>마트로그</span><span data-en lang="en" hidden>MartLog</span></h3><p class="kind"><span data-ko>영수증 가격 기록</span><span data-en lang="en" hidden>Receipt price log</span></p></div></div>
+          <p class="desc"><span data-ko>영수증 사진으로 품목별 가격을 모으고, 다음 장보기 전에 지난 가격을 확인해요.</span><span data-en lang="en" hidden>Turn receipt photos into a price history, and check past prices before you shop again.</span></p>
+          <div class="stores">
+            <a class="btn dark" href="https://apps.apple.com/kr/app/id6778012377" aria-label="App Store에서 마트로그 보기" data-label-en="MartLog on the App Store"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</a>
+            <a class="btn dark" href="https://play.google.com/store/apps/details?id=com.dayseed.martlog" aria-label="Google Play에서 마트로그 보기" data-label-en="MartLog on Google Play"><svg aria-hidden="true"><use href="#play"/></svg>Google Play</a>
+          </div>
+          <a class="more" href="/martlog/" aria-label="마트로그 앱 소개" data-label-en="About the app: MartLog"><span data-ko>앱 소개</span><span data-en lang="en" hidden>About the app</span><span aria-hidden="true"> →</span></a>
+        </div>
+        <div class="shot"><img src="/assets/home/martlog-screen.webp" width="792" height="1721" loading="lazy" alt="마트로그 우유 1L 화면. 구매 횟수와 가격 추이 그래프가 보입니다." data-alt-en="MartLog screen in Korean for 1L milk, showing purchase counts and a price trend chart."></div>
+      </article>
+      <article class="card widgetcal" id="widgetcal">
+        <div class="card-copy">
+          <div class="card-head"><img src="/assets/home/widgetcal-icon.webp" width="312" height="312" alt=""><div><h3><span data-ko>위젯 캘린더</span><span data-en lang="en" hidden>Widget Cal</span></h3><p class="kind"><span data-ko>홈 화면 달력</span><span data-en lang="en" hidden>Calendar widget</span></p></div></div>
+          <p class="desc"><span data-ko>한 달의 흐름부터 오늘의 약속까지, 홈 화면에서 한눈에 확인해요.</span><span data-en lang="en" hidden>See your month, your week and what comes next, right on your Home screen.</span></p>
+          <div class="stores">
+            <a class="btn dark" href="https://apps.apple.com/app/id1078875308" aria-label="App Store에서 위젯 캘린더 보기" data-label-en="Widget Cal on the App Store"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</a>
+            <a class="btn dark" href="https://play.google.com/store/apps/details?id=com.dayseed.widgetcalendar" aria-label="Google Play에서 위젯 캘린더 보기" data-label-en="Widget Cal on Google Play"><svg aria-hidden="true"><use href="#play"/></svg>Google Play</a>
+          </div>
+          <a class="more" href="/widget-calendar/?lang=ko" data-href-en="/widget-calendar/?lang=en" aria-label="위젯 캘린더 앱 소개" data-label-en="About the app: Widget Cal"><span data-ko>앱 소개</span><span data-en lang="en" hidden>About the app</span><span aria-hidden="true"> →</span></a>
+        </div>
+        <div class="shot"><img data-ko src="/assets/home/widgetcal-month-ko.webp" width="990" height="1072" loading="lazy" alt="위젯 캘린더 월간 위젯. 10월 달력에 일정이 색 막대로 표시됩니다."><img data-en lang="en" hidden src="/assets/home/widgetcal-month-en.webp" width="990" height="1072" loading="lazy" alt="Widget Cal month widget showing October events as colored bars."></div>
+      </article>
+      <article class="card jellyguard" id="jellyguard">
+        <div class="card-copy">
+          <div class="card-head"><img src="/assets/home/jellyguard-icon.webp" width="312" height="312" alt=""><div><h3><span data-ko>젤리 가드</span><span data-en lang="en" hidden>Jelly Guard</span></h3><p class="kind"><span data-ko>머지 디펜스 퍼즐</span><span data-en lang="en" hidden>Merge defense puzzle</span></p></div></div>
+          <p class="desc"><span data-ko>같은 숫자의 젤리를 합쳐 공격할 열을 고르고, 남은 턴 안에 몬스터를 막아요.</span><span data-en lang="en" hidden>Merge matching numbers to pick a lane to attack, and stop the monsters before you run out of turns.</span></p>
+          <div class="stores">
+            <a class="btn dark" href="https://apps.apple.com/kr/app/id6847208105" data-href-en="https://apps.apple.com/app/id6847208105" aria-label="App Store에서 젤리 가드 보기" data-label-en="Jelly Guard on the App Store"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</a>
+            <a class="btn dark" href="https://play.google.com/store/apps/details?id=com.dayseed.jellyguard" aria-label="Google Play에서 젤리 가드 보기" data-label-en="Jelly Guard on Google Play"><svg aria-hidden="true"><use href="#play"/></svg>Google Play</a>
+          </div>
+          <a class="more" href="/jellyguard/" aria-label="젤리 가드 앱 소개" data-label-en="About the app: Jelly Guard"><span data-ko>앱 소개</span><span data-en lang="en" hidden>About the app</span><span aria-hidden="true"> →</span></a>
+        </div>
+        <div class="shot"><img data-ko src="/assets/home/jellyguard-screen-ko.webp" width="792" height="1188" loading="lazy" alt="젤리 가드 5판 화면. 몬스터 네 마리 아래에 숫자 젤리 판이 놓여 있습니다."><img data-en lang="en" hidden src="/assets/home/jellyguard-screen-en.webp" width="792" height="1188" loading="lazy" alt="Jelly Guard level 5, with four monsters above a board of numbered jellies."></div>
+      </article>
+    </div>
+    <div class="note">
+      <p><span data-ko>마트로그 App Store는 한국에서만 받을 수 있고, 위젯 캘린더는 유료 앱이에요.</span><span data-en lang="en" hidden>MartLog is on the App Store in Korea only. Widget Cal is a paid app.</span></p>
+      <p><span data-ko>실제 앱 화면이며 이름·일정·가격은 예시예요. 위젯 캘린더는 Android 위젯 화면이고, 앱 버전에 따라 다를 수 있어요.</span><span data-en lang="en" hidden>Real app screens with sample data. ddoddo and MartLog are shown in Korean, and Widget Cal is shown on Android. Screens may differ by version.</span></p>
+    </div>
+  </section>
+  <section class="about" id="about">
+    <div class="wrap about-in">
+      <h2><span data-ko>자주 하는 일일수록,<br>간단해야 하니까요.</span><span data-en lang="en" hidden>The things you do most<br>should be the simplest.</span></h2>
+      <div>
+        <p><span data-ko>마지막 수유는 몇 시였는지, 지난번 우유는 얼마였는지, 오늘 남은 약속은 무엇인지. 매일 떠올리지만 금세 흐릿해지는 것들이 있습니다.</span><span data-en lang="en" hidden>When was the last feed? What did milk cost last time? What is left on today’s calendar? Some things come up every day, yet slip your mind just as fast.</span></p>
+        <p><span data-ko>Dayseed는 그런 순간에 바로 꺼내 볼 수 있는 앱을 만듭니다. 기능을 늘리기보다 매일 쓰기 편한지를 먼저 봅니다.</span><span data-en lang="en" hidden>Dayseed makes apps for those moments. Being easy to use every day comes before adding more features.</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="help wrap" id="help">
+    <h2><span data-ko>도움말과 약관</span><span data-en lang="en" hidden>Help and policies</span></h2>
+    <p class="help-note" data-en lang="en" hidden>ddoddo and MartLog pages, and Jelly Guard’s app page and support, are in Korean.</p>
+    <div class="help-row">
+      <h3><img src="/assets/home/ddoddo-icon.webp" width="312" height="312" alt=""><span data-ko>또또</span><span data-en lang="en" hidden>ddoddo</span></h3>
+      <ul>
+        <li><a href="/ddoddo/support/ko/" aria-label="또또 고객지원" data-label-en="ddoddo: Support"><span data-ko>고객지원</span><span data-en lang="en" hidden>Support</span></a></li>
+        <li><a href="/ddoddo/privacy-policy/ko/" aria-label="또또 개인정보처리방침" data-label-en="ddoddo: Privacy policy"><span data-ko>개인정보처리방침</span><span data-en lang="en" hidden>Privacy policy</span></a></li>
+        <li><a href="/ddoddo/terms/ko/" aria-label="또또 이용약관" data-label-en="ddoddo: Terms"><span data-ko>이용약관</span><span data-en lang="en" hidden>Terms</span></a></li>
+        <li><a href="/ddoddo/account-deletion/" aria-label="또또 계정 및 데이터 삭제" data-label-en="ddoddo: Account and data deletion"><span data-ko>계정 및 데이터 삭제</span><span data-en lang="en" hidden>Account and data deletion</span></a></li>
+      </ul>
+    </div>
+    <div class="help-row">
+      <h3><img src="/assets/home/martlog-icon.webp" width="312" height="312" alt=""><span data-ko>마트로그</span><span data-en lang="en" hidden>MartLog</span></h3>
+      <ul>
+        <li><a href="/martlog/support/ko/" aria-label="마트로그 고객지원" data-label-en="MartLog: Support"><span data-ko>고객지원</span><span data-en lang="en" hidden>Support</span></a></li>
+        <li><a href="/martlog/privacy-policy/ko/" aria-label="마트로그 개인정보처리방침" data-label-en="MartLog: Privacy policy"><span data-ko>개인정보처리방침</span><span data-en lang="en" hidden>Privacy policy</span></a></li>
+        <li><a href="/martlog/terms/ko/" aria-label="마트로그 이용약관" data-label-en="MartLog: Terms"><span data-ko>이용약관</span><span data-en lang="en" hidden>Terms</span></a></li>
+        <li><a href="/martlog/account-deletion/" aria-label="마트로그 계정 및 데이터 삭제" data-label-en="MartLog: Account and data deletion"><span data-ko>계정 및 데이터 삭제</span><span data-en lang="en" hidden>Account and data deletion</span></a></li>
+      </ul>
+    </div>
+    <div class="help-row">
+      <h3><img src="/assets/home/widgetcal-icon.webp" width="312" height="312" alt=""><span data-ko>위젯 캘린더</span><span data-en lang="en" hidden>Widget Cal</span></h3>
+      <ul>
+        <li><a href="/widget-calendar/support/ko/" data-href-en="/widget-calendar/support/" aria-label="위젯 캘린더 고객지원" data-label-en="Widget Cal: Support"><span data-ko>고객지원</span><span data-en lang="en" hidden>Support</span></a></li>
+        <li><a href="/widget-calendar/privacy-policy/ko/" data-href-en="/widget-calendar/privacy-policy/" aria-label="위젯 캘린더 개인정보처리방침" data-label-en="Widget Cal: Privacy policy"><span data-ko>개인정보처리방침</span><span data-en lang="en" hidden>Privacy policy</span></a></li>
+        <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" aria-label="위젯 캘린더 iOS 이용약관" data-label-en="Widget Cal: Terms for iOS"><span data-ko>iOS 이용약관</span><span data-en lang="en" hidden>Terms for iOS</span></a></li>
+      </ul>
+    </div>
+    <div class="help-row">
+      <h3><img src="/assets/home/jellyguard-icon.webp" width="312" height="312" alt=""><span data-ko>젤리 가드</span><span data-en lang="en" hidden>Jelly Guard</span></h3>
+      <ul>
+        <li><a href="/jellyguard/support/" aria-label="젤리 가드 고객지원" data-label-en="Jelly Guard: Support"><span data-ko>고객지원</span><span data-en lang="en" hidden>Support</span></a></li>
+        <li><a href="/jellyguard/privacy-policy/" data-href-en="/jellyguard/privacy-policy/en/" aria-label="젤리 가드 개인정보처리방침" data-label-en="Jelly Guard: Privacy policy"><span data-ko>개인정보처리방침</span><span data-en lang="en" hidden>Privacy policy</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <a class="mail" href="mailto:dayseed.help@gmail.com">dayseed.help@gmail.com</a>
+  <p>© 2026 Dayseed</p>
+</footer>
+<script src="/assets/home/lang.js"></script>
 </body>
 </html>
